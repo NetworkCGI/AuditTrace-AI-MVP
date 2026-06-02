@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuditTrace AI MVP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            color: #0f172a;
+        }
+
+        .nav {
+            background: #0f172a;
+            padding: 12px 20px;
+        }
+
+        .nav-inner {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 700;
+            padding: 6px 4px;
+        }
+
+        .nav a.active {
+            font-weight: 700;
+        }
+
+        .page {
+            max-width: 1800px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .title-block {
+            flex: 1;
+        }
+
+        .title-block h1 {
+            margin: 0 0 8px 0;
+            font-size: 34px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title-logo {
+            height: 60px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .brand {
+            text-align: center;
+            flex: 1;
+        }
+
+        .brand h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .brand small {
+            color: #64748b;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .login-text {
+            color: #64748b;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+        }
+
+        .card-label {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card-value {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .upload-box input[type="file"] {
+            margin: 12px 0 16px 0;
+        }
+
+        .btn {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .latest {
+            margin-top: 0;
+        }
+
+        .finding {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 14px;
+            margin-top: 14px;
+        }
+
+        .finding:first-child {
+            border-top: none;
+            padding-top: 0;
+            margin-top: 0;
+        }
+
+        .finding-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge {
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 6px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-row {
+                flex-direction: column;
+            }
+
+            .login-text {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <div class="nav-inner">
+            <a href="/" class="active">Dashboard</a>
+            <a href="/frameworks">Frameworks</a>
+            <a href="/controls">Controls</a>
+            <a href="/history">Upload History</a>
+            <a href="/reports">Reports</a>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="top-row">
+            <div class="title-block">
+                <h1>
+                    <img src="/static/logo.png" alt="Logo" class="title-logo">
+                    <span>AuditTrace AI MVP</span>
+                </h1>
+                <div class="subtitle">
+                    {{ summary.organization }} — Upload CSV → parse data → evaluate MFA control → create finding → show dashboard
+                </div>
+            </div>
+
+            <div class="brand">
+                <h2>AuditTrace AI</h2>
+                <small>Powered by CyberGuardIntel</small>
+            </div>
+
+            <div class="login-text">
+                Demo login: admin@audittrace.local / admin123
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="card">
+                <div class="card-label">Compliance Score</div>
+                <div class="card-value">{{ summary.compliance_score }}%</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Passed Controls</div>
+                <div class="card-value">{{ summary.passed_controls }}</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Failed Controls</div>
+                <div class="card-value">{{ summary.failed_controls }}</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Open Findings</div>
+                <div class="card-value">{{ summary.open_findings }}</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div>
+                <div class="card upload-box" style="margin-bottom:20px;">
+                    <h3>Upload MFA Evidence CSV</h3>
+                    <div class="muted">Required columns: <b>User</b>, <b>MFA Enabled</b>, <b>Is Admin</b></div>
+
+                    <form action="/evidence/upload" method="post" enctype="multipart/form-data">
+                        <input type="file" name="file" required />
+                        <br />
+                        <button type="submit" class="btn">Upload and Evaluate</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 class="latest">Latest Evaluation</h3>
+                    <p>{{ summary.latest_result_summary }}</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Findings</h3>
+
+                {% if findings %}
+                    {% for finding in findings %}
+                        <div class="finding">
+                            <div class="finding-head">
+                                <strong>{{ finding.title }}</strong>
+                                <span class="badge">{{ finding.severity|upper }}</span>
+                            </div>
+                            <p>{{ finding.description }}</p>
+                            <div class="muted">Status: {{ finding.status }}</div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No findings yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

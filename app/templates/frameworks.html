@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Frameworks - AuditTrace AI</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        h1 { color: #2c3e50; }
+        .card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        .badge { display: inline-block; background: #3498db; color: white; border-radius: 4px; padding: 2px 8px; font-size: 12px; }
+        .desc { color: #666; margin-top: 6px; }
+        .ctrl-count { color: #888; font-size: 13px; margin-top: 4px; }
+        nav a { margin-right: 16px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/frameworks">Frameworks</a>
+        <a href="/controls">Controls</a>
+        <a href="/history">History</a>
+        <a href="/reports">Reports</a>
+    </nav>
+    <h1>Compliance Frameworks</h1>
+    {% if frameworks %}
+        {% for fw in frameworks %}
+        <div class="card">
+            <strong>{{ fw.name }}</strong>
+            <span class="badge">{{ fw.version or "N/A" }}</span>
+            <div class="desc">{{ fw.description or "" }}</div>
+            <div class="ctrl-count">{{ fw.controls | length }} control(s)</div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No frameworks loaded yet. Restart the server to seed data.</p>
+    {% endif %}
+</body>
+</html>
